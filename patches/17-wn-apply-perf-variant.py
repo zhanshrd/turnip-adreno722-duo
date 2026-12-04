@@ -253,16 +253,9 @@ with open(AUTOTUNE_FILE, "r") as f:
 
 at_changed = False
 
-old_dc = "if (cmd_buffer->state.rp.drawcall_count > 5)"
-new_dc = "if (cmd_buffer->state.rp.drawcall_count > 10)"
-if new_dc in autotune:
-    print(f"  {AUTOTUNE_FILE}: drawcall threshold already at 10")
-elif old_dc in autotune:
-    autotune = autotune.replace(old_dc, new_dc)
-    at_changed = True
-    print(f"  {AUTOTUNE_FILE}: raised drawcall threshold 5 -> 10")
-else:
-    print(f"  {AUTOTUNE_FILE}: '> 5' drawcall anchor absent (upstream restructured) — skipping threshold tweak")
+# NOTE: the old "drawcall threshold 5 -> 10" tweak was removed on 2026-12-04:
+# upstream restructured tu_autotune sampling and the `drawcall_count > 5`
+# anchor no longer exists on any supported ref, so the tweak is dead code.
 
 old_bw = "gmem_bandwidth = (gmem_bandwidth * 11 + total_draw_call_bandwidth) / 10;"
 new_bw = "gmem_bandwidth = (gmem_bandwidth * 10 + total_draw_call_bandwidth) / 10;"
